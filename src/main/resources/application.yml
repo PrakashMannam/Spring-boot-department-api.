@@ -1,0 +1,91 @@
+server:
+  port: 8082
+
+spring:
+  profiles:
+    active: qa
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  application:
+    name: Spring-boot-tutorial
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/departmentdb
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+welcome:
+  message: Hey there!!!
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: qa
+
+  application:
+    name: Spring-boot-tutorial
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/departmentdb-qa
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+welcome:
+  message: Hey there!!!
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+        exclude: "env,beans"
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  application:
+    name: Spring-boot-tutorial
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/departmentdb-prod
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+welcome:
+  message: Hey there!!!
